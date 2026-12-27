@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stocks</title>
+<meta name="description" content="Rats who dump get tomatoes. Sell big and you land in the stocks, in front of everyone."><meta property="og:title" content="Stocks"><meta property="og:description" content="Rats who dump get tomatoes. Sell big and you land in the stocks, in front of everyone.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://stocks.demonfuel14.workers.dev/"><meta property="og:image" content="https://stocks.demonfuel14.workers.dev/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><link rel="apple-touch-icon" href="touch.png">
+<meta name="theme-color" content="#c9d3cf">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="preload" as="font" type="font/woff" href="fonts/grenze-gotisch.woff" crossorigin>
+<link rel="preload" as="font" type="font/woff" href="fonts/grenze.woff" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+</head><body>
+<div id="stage"><canvas id="gl" aria-label="A rat who dumped, locked in the village stocks. Tap to throw a tomato"></canvas><div id="tags" aria-hidden="true"></div></div>
+<header><a class="logo" href="#" aria-label="Stocks"><svg viewBox="0 0 46 28" width="54" height="33" aria-hidden="true"><path fill="#5b3f25" d="M2 1h42a2 2 0 012 2v9.700H0V3a2 2 0 012-2zM0 15.300h46V25a2 2 0 01-2 2H2a2 2 0 01-2-2z"/><circle cx="23" cy="14" r="9.500" fill="#c9d3cf"/><circle cx="23" cy="14" r="7.500" fill="#c8321f"/><circle cx="7" cy="14" r="3.600" fill="#c9d3cf"/><circle cx="39" cy="14" r="3.600" fill="#c9d3cf"/></svg><span>Stocks</span></a><span class="grow"></span><button id="ca" hidden></button><a id="xl" hidden target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.700 3h3.300l-7.200 8.200L22.300 21h-6.600l-5.200-6.300L4.600 21H1.300l7.700-8.800L.900 3h6.800l4.700 5.800zm-1.200 16.100h1.800L6.900 4.800H5z"/></svg></a><button id="sound" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 19V5L7.500 9.500z"/><path class="on" d="M15.500 9a4 4 0 010 6M18 6.500a8 8 0 010 11"/><path class="off" d="M16 9.500l5 5m0-5l-5 5"/></svg></button></header>
+<main>
+<div id="hero"><h1>Rats who dump get tomatoes</h1>
+<section id="bar"><div id="case"><p id="verdict" role="status"></p><p id="note"></p><div id="hits"><i></i></div></div>
+ <div id="ammo"><button id="fling" class="btn main">Throw a tomato</button><p id="pile"></p></div>
+ <div id="acts"><a class="btn" id="buy" target="_blank" rel="noopener">Buy</a><button class="btn" id="snap">Save picture</button><button class="btn" id="conn" hidden>Connect wallet</button></div><p id="mode" role="status"></p></section></div>
+<div id="more">
+<section><h2>Who ends up here</h2><p id="t1"></p></section>
+<section><h2>Everyone gets tomatoes</h2><p id="t2"></p></section>
+<section><h2>There’s a way out</h2><p>Buy back at least half of what you sold and the lock opens. Otherwise you stay in until the crowd is done with you.</p></section>
+<section id="fees" hidden><h2>Holders get the fees</h2><p>Every trade pays a small fee, and on this coin it goes to holders instead of the creator. pump.fun sends it out by itself to anyone with about $20 worth or more. It’s not a promise: pump.fun can change, pause or skip payouts, and it could be nothing.</p></section>
+<section id="queue"><h2>Already served</h2><table><thead><tr><th>Who</th><th>Dumped</th><th>Took</th><th>Best arm</th></tr></thead><tbody id="log"></tbody></table></section>
+<section id="arms"><h2>Best arms today</h2><ol id="top"></ol></section>
+<section id="small"></section>
+</div>
+</main>
+<div id="toast" role="status" hidden></div><div id="fail" hidden><div><h2>This browser can’t show the village</h2><p>Turn on hardware acceleration, or try another browser.</p></div></div>
+<script type="module" src="app.js"></script>
+</body></html>

@@ -1,0 +1,7 @@
+// small Solana helpers for worker.js. They only read
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+export const isKey = s => typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s), isTx = s => typeof s === 'string' && /^[1-9A-HJ-NP-Za-km-z]{64,90}$/.test(s), WSOL = 'So11111111111111111111111111111111111111112';
+export function from58(s) { let n = 0n; for (const c of s) n = n * 58n + BigInt(B58.indexOf(c)); const o = []; while (n) { o.unshift(Number(n & 255n)); n >>= 8n } for (const c of s) { if (c !== '1') break; o.unshift(0) } return Uint8Array.from(o) }
+// what one transaction did to each signer: coins in or out, and SOL in or out
+export function readTx(r, mint) { const m = r?.meta; if (!m || m.err) return []; const K = r.transaction.message.accountKeys, own = {}, add = (a, s) => { for (const b of a || []) if (b.mint === mint || b.mint === WSOL) { const o = own[b.owner] || (own[b.owner] = { t: 0, s: 0 }); o[b.mint === mint ? 't' : 's'] += s * (+b.uiTokenAmount.uiAmountString || 0) } }; add(m.preTokenBalances, -1); add(m.postTokenBalances, 1); const out = []; K.forEach((k, i) => { if (!k.signer) return; const o = own[k.pubkey]; if (!o || !o.t) return; out.push({ w: k.pubkey, coins: o.t, sol: (m.postBalances[i] - m.preBalances[i] + (i ? 0 : m.fee)) / 1e9 + o.s, at: (r.blockTime || 0) * 1000 }) }); return out }
+export const oath = (w, nonce) => `Stocks: this is my wallet.\n${w}\n\nSigning is free and moves nothing.\nCode: ${nonce}`;
